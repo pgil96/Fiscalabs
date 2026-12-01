@@ -3,15 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fiscalabs · Tu tranquilidad, en buenas cuentas</title>
+
+<!-- SEO -->
+<title>Fiscalabs · Asesoría fiscal, contable y financiera en Valencia y Madrid</title>
+<meta name="description" content="Despacho de asesoría fiscal, contable, auditoría y consultoría financiera para empresas y autónomos. Analizamos, anticipamos y acompañamos durante todo el año. Valencia y Madrid.">
+<link rel="canonical" href="https://www.fiscalabs.com/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#16283f">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fiscalabs">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://www.fiscalabs.com/">
+<meta property="og:title" content="Fiscalabs · Tu tranquilidad, en buenas cuentas">
+<meta property="og:description" content="Asesoría fiscal, contable y financiera para empresas y autónomos que buscan criterio, estrategia y un equipo que entienda su negocio. Valencia y Madrid.">
+<meta property="og:image" content="https://www.fiscalabs.com/favicon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Fiscalabs · Tu tranquilidad, en buenas cuentas">
+<meta name="twitter:description" content="Asesoría fiscal, contable y financiera para empresas y autónomos. Valencia y Madrid.">
+
+<!-- Favicons -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="favicon-512.png">
+
+<!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AccountingService",
+  "name": "Fiscalabs",
+  "url": "https://www.fiscalabs.com/",
+  "email": "info@fiscalabs.com",
+  "description": "Despacho de asesoría fiscal, contable, auditoría y consultoría financiera para empresas y autónomos.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle Cirilo Amorós, 27, 4C",
+    "postalCode": "46004",
+    "addressLocality": "Valencia",
+    "addressCountry": "ES"
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Valencia" },
+    { "@type": "City", "name": "Madrid" }
+  ],
+  "knowsAbout": [
+    "Fiscalidad",
+    "Contabilidad",
+    "Auditoría de cuentas",
+    "Consultoría financiera",
+    "Planificación fiscal"
+  ]
+}
+</script>
+
 <style>
   :root{
+    /* ----- Paleta de marca (no modificar) ----- */
     --navy-deep:#16283f;
     --navy:#254a7e;
     --blue:#2f70cc;
@@ -22,9 +76,16 @@
     --ink:#1e2a3a;
     --muted:#5c6b7e;
     --line:rgba(37,74,126,.12);
-    --serif:'Newsreader',Georgia,serif;
-    --sans:'Manrope',system-ui,sans-serif;
+    --line-strong:rgba(37,74,126,.2);
+
+    --serif:'Newsreader',Georgia,'Times New Roman',serif;
+    --sans:'Manrope',system-ui,-apple-system,sans-serif;
+
+    /* ----- Escala de espaciado ----- */
+    --gutter:clamp(20px,5vw,40px);
+    --measure:60ch;
   }
+
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
@@ -33,321 +94,540 @@
     background:var(--bg);
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
     overflow-x:hidden;
   }
-  /* diagonal pinstripe texture from banner */
+  ::selection{background:rgba(47,112,204,.18)}
+  a{color:inherit}
+  img,video{max-width:100%;display:block}
+
+  /* Textura pinstripe diagonal (marca) */
   .stripes{
     position:fixed;inset:0;z-index:0;pointer-events:none;
     background-image:repeating-linear-gradient(115deg,
       rgba(37,74,126,.035) 0px,rgba(37,74,126,.035) 1px,transparent 1px,transparent 46px);
   }
-  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+
+  .wrap{max-width:1200px;margin:0 auto;padding:0 var(--gutter);position:relative;z-index:1}
+
+  .kicker{
+    font-family:var(--sans);font-weight:600;font-size:.82rem;
+    letter-spacing:.02em;color:var(--blue);
+    display:inline-flex;align-items:center;gap:12px;margin-bottom:22px;
+  }
+  .kicker::before{content:"";width:28px;height:1.5px;background:var(--blue);display:inline-block}
+
+  .h2{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.12;
+    color:var(--navy-deep);letter-spacing:-.012em;
+  }
+  .lede{
+    font-size:1.1rem;color:var(--muted);max-width:52ch;margin-top:20px;line-height:1.65;
+  }
+
+  /* skip link accesibilidad */
+  .skip{position:absolute;left:-9999px;top:0;background:var(--navy-deep);color:#fff;padding:12px 18px;z-index:200;border-radius:0 0 8px 0}
+  .skip:focus{left:0}
 
   /* ---------- HEADER ---------- */
   header{
-    position:sticky;top:0;z-index:50;
-    background:rgba(241,245,250,.82);
+    position:sticky;top:0;z-index:60;
+    background:rgba(241,245,250,.86);
     backdrop-filter:blur(14px);
     border-bottom:1px solid var(--line);
   }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
-  .logo{font-family:var(--sans);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;color:var(--navy-deep);text-decoration:none}
-  .logo b{color:var(--blue);font-weight:800}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{
+    font-family:var(--sans);font-weight:800;font-size:1.5rem;letter-spacing:-.025em;
+    color:var(--navy-deep);text-decoration:none;position:relative;display:inline-flex;align-items:center;
+  }
   .logo span{color:var(--blue)}
-  nav ul{display:flex;gap:34px;list-style:none}
-  nav a{text-decoration:none;color:var(--navy);font-weight:600;font-size:.93rem;position:relative;padding:4px 0;transition:color .2s}
-  nav a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--blue);transition:width .28s ease}
-  nav a:hover{color:var(--blue)}
-  nav a:hover::after{width:100%}
-  .btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:11px 22px;border-radius:8px;transition:transform .2s,box-shadow .2s,background .2s}
-  .btn:hover{background:var(--navy);transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,74,126,.25)}
-  .nav-toggle{display:none}
+  .logo b{color:var(--blue);font-weight:800}
+  .logo .logo-text{color:var(--navy-deep);transition:opacity .35s ease}
+  .logo-video{
+    position:absolute;left:0;top:50%;transform:translateY(-50%);
+    height:.82em;width:auto;opacity:0;pointer-events:none;transition:opacity .4s ease;
+  }
+  .logo.is-playing .logo-text{opacity:0}
+  .logo.is-playing .logo-video{opacity:1}
+
+  .menu{display:flex;gap:30px;list-style:none;align-items:center}
+  .menu a{text-decoration:none;color:var(--navy);font-weight:600;font-size:.92rem;position:relative;padding:6px 0;transition:color .2s}
+  .menu a::after{content:"";position:absolute;left:0;bottom:-1px;width:0;height:2px;background:var(--blue);transition:width .28s ease}
+  .menu a:hover{color:var(--blue)}
+  .menu a:hover::after{width:100%}
+
+  .header-right{display:flex;align-items:center;gap:20px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;
+    padding:12px 24px;border-radius:9px;transition:background .2s,transform .2s,box-shadow .2s;border:none;cursor:pointer;
+  }
+  .btn:hover{background:var(--navy);transform:translateY(-2px);box-shadow:0 12px 26px rgba(37,74,126,.24)}
+  .btn-ghost{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:transparent;color:var(--navy);border:1.5px solid var(--line-strong);
+    padding:11px 24px;border-radius:9px;font-weight:700;text-decoration:none;font-size:.92rem;transition:all .2s;
+  }
+  .btn-ghost:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+  .nav-toggle{display:none;background:none;border:none;font-size:1.5rem;color:var(--navy);cursor:pointer;line-height:1;padding:6px}
 
   /* ---------- HERO ---------- */
-  .hero{padding:130px 0 110px;position:relative}
-  .hero .eyebrow{
-    font-weight:700;font-size:.82rem;letter-spacing:.28em;color:var(--blue);
-    text-transform:uppercase;margin-bottom:30px;
-    opacity:0;animation:rise .8s .1s forwards;
-  }
+  .hero{padding:clamp(64px,10vw,120px) 0 clamp(56px,8vw,96px)}
+  .hero-grid{display:grid;grid-template-columns:1.6fr .9fr;gap:clamp(32px,6vw,80px);align-items:end}
   .hero h1{
-    font-family:var(--serif);font-weight:400;line-height:1.04;
-    font-size:clamp(2.8rem,7vw,5.6rem);color:var(--navy-deep);letter-spacing:-.01em;
+    font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.015em;
+    font-size:clamp(2.9rem,7.2vw,5.7rem);color:var(--navy-deep);
   }
-  .hero h1 .it{font-style:italic;font-weight:400;color:var(--navy);display:block;opacity:0;animation:rise .9s .25s forwards}
-  .hero h1 .bold{font-family:var(--sans);font-weight:800;color:var(--blue);display:block;letter-spacing:-.025em;opacity:0;animation:rise .9s .4s forwards}
-  .hero p.lead{
-    max-width:560px;margin:34px 0 42px;font-size:1.18rem;color:var(--muted);line-height:1.7;
-    opacity:0;animation:rise .9s .55s forwards;
-  }
-  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:rise .9s .7s forwards}
-  .btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line);padding:10px 22px;border-radius:8px;font-weight:700;text-decoration:none;font-size:.92rem;transition:all .2s}
-  .btn-ghost:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
-  .hero-mark{
-    position:absolute;right:-40px;top:50%;transform:translateY(-50%);
-    font-family:var(--sans);font-weight:800;font-size:clamp(8rem,22vw,18rem);
-    color:rgba(47,112,204,.05);letter-spacing:-.04em;user-select:none;pointer-events:none;z-index:0;
-  }
-  @keyframes rise{to{opacity:1;transform:translateY(0)}}
-  .hero .eyebrow,.hero h1 .it,.hero h1 .bold,.hero p.lead,.hero-actions{transform:translateY(22px)}
+  .hero h1 .l1{font-style:italic;font-weight:400;color:var(--navy);display:block}
+  .hero h1 .l2{font-family:var(--sans);font-weight:800;color:var(--blue);display:block;letter-spacing:-.03em;margin-top:.04em}
+  .hero .lede{max-width:46ch;margin-top:30px;font-size:1.16rem}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
 
-  /* ---------- STRIP ---------- */
-  .strip{background:var(--navy-deep);color:#dde6f2;padding:22px 0}
-  .strip .wrap{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;align-items:center;font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.82rem}
-  .strip .dot{color:var(--blue-soft)}
-
-  /* ---------- SERVICES ---------- */
-  section{padding:96px 0}
-  .sec-head{max-width:620px;margin-bottom:56px}
-  .sec-head .tag{font-weight:700;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:16px}
-  .sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem);color:var(--navy-deep);line-height:1.12;letter-spacing:-.01em}
-  .sec-head h2 em{font-style:italic;color:var(--blue)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-  .card{
-    background:var(--white);border:1px solid var(--line);border-radius:16px;padding:36px 32px;
-    transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;overflow:hidden;
+  /* Masthead lateral: datos reales del despacho */
+  .masthead{
+    border:1px solid var(--line);border-radius:14px;background:var(--white);
+    padding:28px 30px;align-self:end;
   }
-  .card::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--blue);transition:width .4s ease}
-  .card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(22,40,63,.1);border-color:transparent}
-  .card:hover::before{width:100%}
-  .card .num{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--blue-soft);margin-bottom:18px}
-  .card h3{font-size:1.32rem;font-weight:800;color:var(--navy-deep);margin-bottom:12px;letter-spacing:-.02em}
-  .card p{color:var(--muted);font-size:.98rem}
+  .masthead-title{
+    font-family:var(--sans);font-weight:700;font-size:.78rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);padding-bottom:16px;border-bottom:1px solid var(--line);
+  }
+  .masthead dl{margin:0}
+  .masthead .row{padding:16px 0;border-bottom:1px solid var(--line)}
+  .masthead .row:last-child{border-bottom:none;padding-bottom:4px}
+  .masthead dt{font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:5px}
+  .masthead dd{font-family:var(--serif);font-size:1.12rem;color:var(--navy-deep);line-height:1.35}
+  .masthead dd a{color:var(--blue);text-decoration:none;font-family:var(--sans);font-weight:700;font-size:.95rem;border-bottom:1.5px solid rgba(47,112,204,.3);transition:border-color .2s}
+  .masthead dd a:hover{border-color:var(--blue)}
+
+  /* ---------- FRANJA ÁREAS ---------- */
+  .strip{background:var(--navy-deep);color:#cdd9e8}
+  .strip .wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;padding:20px var(--gutter)}
+  .strip span{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;padding:4px 22px;position:relative}
+  .strip span + span::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:4px;height:4px;border-radius:50%;background:var(--blue-soft)}
+
+  /* ---------- SECCIONES ---------- */
+  .section{padding:clamp(64px,9vw,110px) 0}
+  .section-head{max-width:640px;margin-bottom:clamp(40px,6vw,64px)}
+
+  /* ---------- EL DESPACHO (teaser) ---------- */
+  .despacho-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,72px);align-items:start}
+  .despacho-statement{
+    font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3.4vw,2.6rem);
+    line-height:1.22;color:var(--navy-deep);letter-spacing:-.01em;
+  }
+  .despacho-statement em{font-style:italic;color:var(--blue)}
+  .despacho-body p{color:var(--muted);font-size:1.05rem;line-height:1.7;margin-bottom:18px;max-width:54ch}
+  .despacho-body .inline-link{color:var(--navy);font-weight:700;text-decoration:none;border-bottom:2px solid rgba(47,112,204,.35);transition:border-color .2s,color .2s}
+  .despacho-body .inline-link:hover{color:var(--blue);border-color:var(--blue)}
+
+  /* ---------- SERVICIOS: índice editorial ---------- */
+  .svc-list{border-top:1px solid var(--line-strong)}
+  .svc{
+    display:grid;grid-template-columns:72px 1fr auto;gap:28px;align-items:baseline;
+    padding:30px 20px;border-bottom:1px solid var(--line);
+    text-decoration:none;color:inherit;position:relative;
+    transition:background .25s ease,padding-left .25s ease;
+  }
+  .svc:hover{background:var(--white);padding-left:28px}
+  .svc .idx{font-family:var(--serif);font-size:1.15rem;color:var(--blue-soft);font-weight:500}
+  .svc-main h3{font-size:1.4rem;font-weight:800;color:var(--navy-deep);letter-spacing:-.02em;margin-bottom:8px}
+  .svc-main p{color:var(--muted);font-size:1rem;max-width:62ch;line-height:1.6}
+  .svc-area{font-family:var(--sans);font-weight:600;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-top:4px}
+  .svc.is-feature{background:var(--navy-deep);border-bottom:none;border-radius:0 0 14px 14px}
+  .svc.is-feature:hover{background:#1b3250;padding-left:28px}
+  .svc.is-feature .idx{color:var(--blue-soft)}
+  .svc.is-feature h3{color:#fff}
+  .svc.is-feature p{color:#c3d2e6}
+  .svc.is-feature .svc-area{color:var(--blue-soft)}
+
+  /* ---------- METODOLOGÍA ---------- */
+  .metodo{background:var(--bg-light);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:12px;counter-reset:step}
+  .step{padding:34px 28px 34px 0;border-top:2px solid var(--line-strong);position:relative}
+  .step + .step{padding-left:28px}
+  .step .sn{font-family:var(--serif);font-size:1rem;color:var(--blue);font-weight:600;margin-bottom:14px;display:block}
+  .step h4{font-size:1.18rem;font-weight:800;color:var(--navy-deep);margin-bottom:8px;letter-spacing:-.01em}
+  .step p{color:var(--muted);font-size:.97rem;line-height:1.6}
 
   /* ---------- AIE ---------- */
   .aie-box{
-    background:var(--white);border:1px solid var(--line);border-radius:24px;
-    padding:64px 60px;position:relative;overflow:hidden;
+    background:var(--white);border:1px solid var(--line);border-radius:18px;
+    padding:clamp(36px,5vw,60px);position:relative;overflow:hidden;
   }
-  .aie-box::before{
-    content:"AIE";position:absolute;right:-20px;top:-50px;
-    font-family:var(--sans);font-weight:800;font-size:13rem;letter-spacing:-.04em;
-    color:rgba(47,112,204,.05);pointer-events:none;user-select:none;
+  .aie-box .kicker{color:var(--blue)}
+  .aie-box h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3.4vw,2.5rem);color:var(--navy-deep);line-height:1.16;letter-spacing:-.01em;margin-bottom:22px;max-width:20ch}
+  .aie-box h2 em{font-style:italic;color:var(--blue)}
+  .aie-box p{color:var(--muted);font-size:1.05rem;margin-bottom:18px;max-width:72ch;line-height:1.7}
+  .aie-box strong{color:var(--navy);font-weight:700}
+  .aie-cta-line{color:var(--navy-deep)!important;font-weight:600;font-size:1.05rem!important;margin-top:24px!important}
+  .aie-actions{margin-top:22px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+
+  /* ---------- ACTUALIDAD ---------- */
+  .actualidad-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:clamp(36px,5vw,56px)}
+  .note-tag{font-family:var(--sans);font-weight:600;font-size:.82rem;color:var(--muted);border:1px solid var(--line-strong);border-radius:999px;padding:7px 16px}
+  .articles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .article{background:var(--bg);padding:34px 30px;display:flex;flex-direction:column;min-height:260px;transition:background .25s ease}
+  .article:hover{background:var(--white)}
+  .article .cat{font-family:var(--sans);font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+  .article h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1.28;color:var(--navy-deep);margin-bottom:12px}
+  .article p{color:var(--muted);font-size:.96rem;line-height:1.6;flex:1}
+  .article .read{margin-top:18px;font-size:.84rem;color:var(--muted);font-weight:600}
+  .actualidad-foot{margin-top:28px;color:var(--muted);font-size:.95rem}
+
+  /* ---------- CONTACTO ---------- */
+  .contacto-box{
+    background:var(--navy-deep);color:#fff;border-radius:22px;
+    padding:clamp(44px,6vw,76px);display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(32px,5vw,56px);align-items:center;
   }
-  .aie-text{max-width:760px;position:relative}
-  .aie-text .tag{font-weight:700;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:16px}
-  .aie-text h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.6vw,2.7rem);color:var(--navy-deep);line-height:1.14;letter-spacing:-.01em;margin-bottom:24px}
-  .aie-text h2 em{font-style:italic;color:var(--blue)}
-  .aie-text p{color:var(--muted);font-size:1.05rem;margin-bottom:18px}
-  .aie-text strong{color:var(--navy);font-weight:700}
-  .aie-cta-line{color:var(--navy-deep)!important;font-weight:600;font-size:1.08rem!important;margin-top:26px!important}
-  .aie-actions{margin-top:18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-
-  /* ---------- WHY ---------- */
-  .why{background:var(--bg-light);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-  .quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.3;color:var(--navy-deep)}
-  .quote b{font-family:var(--sans);font-style:normal;font-weight:800;color:var(--blue)}
-  .why-list{list-style:none;display:flex;flex-direction:column;gap:26px}
-  .why-list li{display:flex;gap:18px;align-items:flex-start}
-  .why-list .ic{flex:0 0 44px;height:44px;border-radius:11px;background:rgba(47,112,204,.1);display:grid;place-items:center;color:var(--blue);font-weight:800;font-size:1.2rem}
-  .why-list h4{font-weight:800;color:var(--navy-deep);font-size:1.05rem;margin-bottom:3px}
-  .why-list p{color:var(--muted);font-size:.95rem}
-
-  /* ---------- STATS ---------- */
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
-  .stat .n{font-family:var(--serif);font-size:clamp(2.6rem,5vw,3.6rem);color:var(--blue);font-weight:600;line-height:1}
-  .stat .l{color:var(--muted);font-weight:600;margin-top:10px;font-size:.95rem}
-
-  /* ---------- CTA ---------- */
-  .cta{background:var(--navy-deep);color:#fff;border-radius:24px;padding:72px 56px;text-align:center;position:relative;overflow:hidden}
-  .cta::after{content:"Fiscalabs.";position:absolute;right:-30px;bottom:-40px;font-weight:800;font-size:11rem;color:rgba(255,255,255,.04);letter-spacing:-.04em;pointer-events:none}
-  .cta h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem);margin-bottom:16px;position:relative}
-  .cta h2 em{font-style:italic;color:var(--blue-soft)}
-  .cta p{color:#b9c8dc;max-width:520px;margin:0 auto 34px;position:relative;font-size:1.08rem}
-  .cta .btn{background:var(--blue);position:relative}
-  .cta .btn:hover{background:#fff;color:var(--navy-deep)}
+  .contacto-box h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-.01em}
+  .contacto-box h2 em{font-style:italic;color:var(--blue-soft)}
+  .contacto-box .lede{color:#b9c8dc;max-width:40ch;margin-top:18px}
+  .contacto-box .btn:hover{background:#fff;color:var(--navy-deep)}
+  .contacto-data{border-left:1px solid rgba(255,255,255,.14);padding-left:clamp(24px,4vw,40px)}
+  .contacto-data .cd{margin-bottom:22px}
+  .contacto-data .cd:last-child{margin-bottom:0}
+  .contacto-data dt{font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-soft);margin-bottom:6px}
+  .contacto-data dd{font-size:1.02rem;color:#e4ecf6;line-height:1.5}
+  .contacto-data a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+  .contacto-data a:hover{border-color:#fff}
+  .contacto-actions{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
 
   /* ---------- FOOTER ---------- */
-  footer{padding:60px 0 40px}
-  .foot-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;padding-bottom:34px;border-bottom:1px solid var(--line)}
-  .foot-top .logo{font-size:1.7rem}
-  .foot-cols{display:flex;gap:60px;flex-wrap:wrap}
-  .foot-cols h5{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:14px;font-weight:700}
-  .foot-cols a,.foot-cols span{display:block;color:var(--muted);text-decoration:none;font-size:.95rem;margin-bottom:9px;transition:color .2s}
+  footer{padding:64px 0 40px}
+  .foot-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+  .foot-brand .logo{font-size:1.7rem}
+  .foot-brand p{color:var(--muted);margin-top:12px;max-width:280px;font-size:.95rem;font-family:var(--serif);font-style:italic}
+  .foot-cols{display:flex;gap:clamp(36px,6vw,72px);flex-wrap:wrap}
+  .foot-cols h5{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:16px;font-weight:700}
+  .foot-cols a,.foot-cols span{display:block;color:var(--muted);text-decoration:none;font-size:.95rem;margin-bottom:10px;transition:color .2s}
   .foot-cols a:hover{color:var(--blue)}
   .foot-bottom{padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.85rem}
 
-  /* reveal on scroll */
-  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
 
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .masthead{max-width:460px}
+    .despacho-grid{grid-template-columns:1fr;gap:32px}
+    .steps{grid-template-columns:1fr 1fr}
+    .contacto-box{grid-template-columns:1fr}
+    .contacto-data{border-left:none;border-top:1px solid rgba(255,255,255,.14);padding-left:0;padding-top:28px}
+  }
   @media(max-width:820px){
-    .nav-toggle{display:block;background:none;border:none;font-size:1.6rem;color:var(--navy);cursor:pointer}
-    nav ul{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;background:var(--bg);padding:20px 28px;gap:18px;border-bottom:1px solid var(--line)}
-    nav ul.open{display:flex}
+    .nav-toggle{display:block}
+    .menu{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:4px;background:var(--bg);padding:16px var(--gutter) 24px;border-bottom:1px solid var(--line)}
+    .menu.open{display:flex}
+    .menu li{width:100%}
+    .menu a{display:block;width:100%;padding:12px 0;font-size:1rem}
     .header-cta{display:none}
-    .why-grid{grid-template-columns:1fr;gap:40px}
-    .stats{grid-template-columns:1fr;gap:36px}
-    .cta{padding:54px 28px}
-    section{padding:70px 0}
+    .articles{grid-template-columns:1fr}
+    .actualidad-head{align-items:flex-start}
+    .svc{grid-template-columns:48px 1fr;gap:18px}
+    .svc-area{grid-column:2;padding-top:0}
+  }
+  @media(max-width:560px){
+    .steps{grid-template-columns:1fr}
+    .step{padding:28px 0}
+    .step + .step{padding-left:0}
+    .hero h1{font-size:clamp(2.6rem,12vw,3.4rem)}
+    .masthead{padding:24px 22px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
   }
 </style>
 </head>
 <body>
-<div class="stripes"></div>
+<div class="stripes" aria-hidden="true"></div>
+<a href="#main" class="skip">Saltar al contenido</a>
 
+<!-- ===================== HEADER ===================== -->
 <header>
   <div class="wrap nav">
-    <a href="#" class="logo">Fisca<span>labs</span><b>.</b></a>
-    <nav>
-      <ul id="menu">
+    <a href="/" class="logo" aria-label="Fiscalabs · Inicio">
+      <span class="logo-text">Fisca<span>labs</span><b>.</b></span>
+      <video class="logo-video" muted playsinline preload="auto" aria-hidden="true" tabindex="-1">
+        <source src="logo-anim.mp4" type="video/mp4">
+      </video>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="menu" id="menu">
+        <li><a href="#despacho">El despacho</a></li>
         <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#aie">AIE</a></li>
-        <li><a href="#porque">Por qué nosotros</a></li>
-        <li><a href="#firma">La firma</a></li>
+        <li><a href="#metodo">Cómo trabajamos</a></li>
+        <li><a href="#actualidad">Actualidad</a></li>
+        <li><a href="aie.html">AIE</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
     </nav>
-    <a href="#contacto" class="btn header-cta">Hablemos</a>
-    <button class="nav-toggle" aria-label="Menú" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <div class="header-right">
+      <a href="#contacto" class="btn header-cta">Hablemos</a>
+      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
   </div>
 </header>
 
-<!-- HERO -->
+<main id="main">
+
+<!-- ===================== HERO ===================== -->
 <section class="hero">
-  <div class="wrap">
-    <div class="hero-mark">Fl.</div>
-    <p class="eyebrow">Fiscalidad · Auditoría · Consultoría Financiera</p>
-    <h1>
-      <span class="it">Tu tranquilidad,</span>
-      <span class="bold">en buenas cuentas.</span>
-    </h1>
-    <p class="lead">Asesoría fiscal, contable y financiera para empresas y autónomos que quieren claridad, estrategia y un equipo que entienda su negocio. Con equipo en Valencia y Madrid.</p>
-    <div class="hero-actions">
-      <a href="#contacto" class="btn">Solicita una consulta</a>
-      <a href="#servicios" class="btn-ghost">Ver servicios</a>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Asesoría fiscal, contable y financiera</p>
+      <h1>
+        <span class="l1">Tu tranquilidad,</span>
+        <span class="l2">en buenas cuentas.</span>
+      </h1>
+      <p class="lede">Un despacho que no se limita a cumplir con Hacienda: analiza, anticipa y acompaña a empresas y autónomos en las decisiones que de verdad mueven su negocio.</p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn">Solicita una consulta</a>
+        <a href="#despacho" class="btn-ghost">Conoce el despacho</a>
+      </div>
     </div>
+    <aside class="masthead" aria-label="El despacho en breve">
+      <p class="masthead-title">El despacho en breve</p>
+      <dl>
+        <div class="row">
+          <dt>Sedes</dt>
+          <dd>Valencia y Madrid</dd>
+        </div>
+        <div class="row">
+          <dt>Áreas</dt>
+          <dd>Fiscal, contable, auditoría y consultoría</dd>
+        </div>
+        <div class="row">
+          <dt>Relación</dt>
+          <dd>Acompañamiento durante todo el año</dd>
+        </div>
+        <div class="row">
+          <dt>Especialidad</dt>
+          <dd><a href="aie.html">AIE de I+D+i · InnovatAIE</a></dd>
+        </div>
+      </dl>
+    </aside>
   </div>
 </section>
 
-<!-- STRIP -->
+<!-- ===================== FRANJA ÁREAS ===================== -->
 <div class="strip">
   <div class="wrap">
-    <span>Fiscalidad</span><span class="dot">·</span>
-    <span>Contabilidad</span><span class="dot">·</span>
-    <span>Auditoría</span><span class="dot">·</span>
-    <span>Consultoría Financiera</span><span class="dot">·</span>
-    <span>Asesoría Integral</span>
+    <span>Fiscalidad</span>
+    <span>Contabilidad</span>
+    <span>Auditoría</span>
+    <span>Consultoría financiera</span>
+    <span>Asesoría integral</span>
   </div>
 </div>
 
-<!-- SERVICES -->
-<section id="servicios">
+<!-- ===================== EL DESPACHO ===================== -->
+<section class="section" id="despacho">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="tag">Qué hacemos</span>
-      <h2>Servicios pensados para <em>anticipar</em>, no solo para cumplir.</h2>
+    <div class="section-head reveal">
+      <p class="kicker">El despacho</p>
+      <h2 class="h2">Un despacho para decidir, no solo para cumplir.</h2>
     </div>
-    <div class="grid">
-      <div class="card reveal">
-        <div class="num">01</div>
-        <h3>Fiscalidad empresarial y personal</h3>
-        <p>IRPF, Impuesto de Sociedades, IVA y planificación fiscal a medida para optimizar tu carga tributaria con plena seguridad jurídica.</p>
-      </div>
-      <div class="card reveal">
-        <div class="num">02</div>
-        <h3>Contabilidad y cierre financiero</h3>
-        <p>Llevanza contable, reporting periódico y análisis de tus estados financieros para que tomes decisiones con datos fiables.</p>
-      </div>
-      <div class="card reveal">
-        <div class="num">03</div>
-        <h3>Auditoría</h3>
-        <p>Revisión y verificación de tus cuentas con rigor y transparencia, aportando credibilidad ante socios, bancos e inversores.</p>
-      </div>
-      <div class="card reveal">
-        <div class="num">04</div>
-        <h3>Consultoría financiera</h3>
-        <p>Análisis de viabilidad, estructura financiera y apoyo en la toma de decisiones estratégicas para el crecimiento de tu negocio.</p>
-      </div>
-      <div class="card reveal">
-        <div class="num">05</div>
-        <h3>Asesoría integral</h3>
-        <p>Acompañamiento continuo durante todo el año, no solo en momentos puntuales. Un equipo siempre disponible y que te habla claro.</p>
-      </div>
-      <div class="card reveal" style="background:linear-gradient(140deg,var(--navy),var(--blue));border:none;color:#fff">
-        <div class="num" style="color:#cfe0f7">→</div>
-        <h3 style="color:#fff">¿Tu caso es distinto?</h3>
-        <p style="color:#dce8f8">Cuéntanos tu situación y diseñamos una solución a medida. La primera conversación no compromete a nada.</p>
+    <div class="despacho-grid">
+      <p class="despacho-statement reveal">Entendemos la asesoría como un trabajo de <em>criterio</em>: conocer tu negocio, anticipar lo que viene y acompañarte en las decisiones, no solo presentar impuestos cuando toca.</p>
+      <div class="despacho-body reveal">
+        <p>Trabajamos cerca, con un lenguaje claro y sin tecnicismos innecesarios, pero con el rigor técnico de las grandes firmas. Para nosotros, una cuenta bien llevada no es un trámite: es información para tomar mejores decisiones.</p>
+        <p>Por eso planificamos antes de que lleguen los plazos, revisamos la estructura fiscal y contable con visión empresarial y estamos disponibles durante todo el ejercicio, no solo en campaña.</p>
+        <p><a href="#contacto" class="inline-link">Hablemos de tu caso</a></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- WHY -->
-<section class="why" id="porque">
-  <div class="wrap why-grid">
-    <div class="reveal">
-      <p class="quote">Creemos que una buena asesoría no reacciona: <b>anticipa.</b></p>
+<!-- ===================== SERVICIOS (índice) ===================== -->
+<section class="section" id="servicios" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">Áreas de especialidad</p>
+      <h2 class="h2">Cuatro disciplinas, un mismo criterio.</h2>
+      <p class="lede">Cada área se trabaja de forma coordinada, con una visión de conjunto de tu fiscalidad, tu contabilidad y tus finanzas.</p>
     </div>
-    <ul class="why-list reveal">
-      <li>
-        <div class="ic">✓</div>
-        <div><h4>Cercanía real</h4><p>Hablamos tu idioma, sin tecnicismos innecesarios y con respuestas cuando las necesitas.</p></div>
-      </li>
-      <li>
-        <div class="ic">◆</div>
-        <div><h4>Visión estratégica</h4><p>No solo presentamos impuestos: te ayudamos a planificar y a hacer crecer tu empresa.</p></div>
-      </li>
-      <li>
-        <div class="ic">●</div>
-        <div><h4>Rigor profesional</h4><p>Experiencia en fiscalidad, contabilidad y finanzas con el estándar de las grandes firmas.</p></div>
-      </li>
-    </ul>
+
+    <div class="svc-list reveal">
+      <a href="#contacto" class="svc">
+        <span class="idx">01</span>
+        <div class="svc-main">
+          <h3>Fiscalidad empresarial y personal</h3>
+          <p>IRPF, Impuesto sobre Sociedades, IVA y planificación fiscal a medida para optimizar tu carga tributaria con plena seguridad jurídica.</p>
+        </div>
+        <span class="svc-area">Fiscal</span>
+      </a>
+      <a href="#contacto" class="svc">
+        <span class="idx">02</span>
+        <div class="svc-main">
+          <h3>Contabilidad y cierre financiero</h3>
+          <p>Llevanza contable, reporting periódico y análisis de tus estados financieros para que decidas con datos fiables y a tiempo.</p>
+        </div>
+        <span class="svc-area">Contable</span>
+      </a>
+      <a href="#contacto" class="svc">
+        <span class="idx">03</span>
+        <div class="svc-main">
+          <h3>Auditoría de cuentas</h3>
+          <p>Revisión y verificación de tus cuentas con rigor y transparencia, aportando credibilidad ante socios, bancos e inversores.</p>
+        </div>
+        <span class="svc-area">Auditoría</span>
+      </a>
+      <a href="#contacto" class="svc">
+        <span class="idx">04</span>
+        <div class="svc-main">
+          <h3>Consultoría financiera</h3>
+          <p>Análisis de viabilidad, estructura financiera y apoyo en la toma de decisiones estratégicas para el crecimiento de tu negocio.</p>
+        </div>
+        <span class="svc-area">Consultoría</span>
+      </a>
+      <a href="#contacto" class="svc">
+        <span class="idx">05</span>
+        <div class="svc-main">
+          <h3>Asesoría integral</h3>
+          <p>Acompañamiento continuo durante todo el año, no solo en momentos puntuales. Un equipo disponible y que te habla claro.</p>
+        </div>
+        <span class="svc-area">Integral</span>
+      </a>
+      <a href="#contacto" class="svc is-feature">
+        <span class="idx">—</span>
+        <div class="svc-main">
+          <h3>¿Tu caso es distinto?</h3>
+          <p>Cuéntanos tu situación y diseñamos la forma de ayudarte. La primera conversación no compromete a nada.</p>
+        </div>
+        <span class="svc-area">Hablemos</span>
+      </a>
+    </div>
   </div>
 </section>
 
-<!-- AIE -->
-<section id="aie">
+<!-- ===================== METODOLOGÍA ===================== -->
+<section class="section metodo" id="metodo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">Cómo trabajamos</p>
+      <h2 class="h2">Un método para anticipar.</h2>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <span class="sn">Paso 1</span>
+        <h4>Escuchamos</h4>
+        <p>Entendemos tu negocio, tu situación y tus objetivos antes de proponer nada.</p>
+      </div>
+      <div class="step">
+        <span class="sn">Paso 2</span>
+        <h4>Diagnosticamos</h4>
+        <p>Revisamos tu fiscalidad, tu contabilidad y tu estructura para ver dónde estás.</p>
+      </div>
+      <div class="step">
+        <span class="sn">Paso 3</span>
+        <h4>Planificamos</h4>
+        <p>Definimos la estrategia y el calendario, con las decisiones ordenadas por prioridad.</p>
+      </div>
+      <div class="step">
+        <span class="sn">Paso 4</span>
+        <h4>Acompañamos</h4>
+        <p>Estamos a tu lado durante todo el ejercicio, no solo cuando llegan los plazos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AIE ===================== -->
+<section class="section" id="aie">
   <div class="wrap">
     <div class="aie-box reveal">
-      <div class="aie-text">
-        <span class="tag">Estructuras fiscales</span>
-        <h2>¿Qué es una <em>Agrupación de Interés Económico</em>?</h2>
-        <p>Una AIE es una figura societaria española (Ley 12/1991) que permite a varias empresas o profesionales cooperar para desarrollar una actividad económica auxiliar a la de sus socios. Su gran ventaja es fiscal: la AIE es <strong>transparente</strong>, de modo que imputa directamente a sus socios sus resultados y, sobre todo, las <strong>bases imponibles, deducciones y bonificaciones</strong> que genera. Esto la convierte en un vehículo muy eficiente para canalizar incentivos fiscales (I+D+i, producción audiovisual, etc.) hacia los socios que aportan la inversión.</p>
-        <p class="aie-cta-line">¿Quieres saber más sobre cómo aprovechar esta estructura? Tenemos una AIE especializada en I+D+i, con calculadora de deducción incluida.</p>
-        <div class="aie-actions">
-          <a href="aie.html" class="btn">Conoce InnovatAIE →</a>
-          <a href="#contacto" class="btn-ghost">Consúltalo y contáctanos</a>
-        </div>
+      <p class="kicker">Estructuras fiscales</p>
+      <h2>¿Qué es una <em>Agrupación de Interés Económico</em>?</h2>
+      <p>Una AIE es una figura societaria española (Ley 12/1991) que permite a varias empresas o profesionales cooperar para desarrollar una actividad económica auxiliar a la de sus socios. Su gran ventaja es fiscal: la AIE es <strong>transparente</strong>, de modo que imputa directamente a sus socios sus resultados y, sobre todo, las <strong>bases imponibles, deducciones y bonificaciones</strong> que genera. Esto la convierte en un vehículo muy eficiente para canalizar incentivos fiscales (I+D+i, producción audiovisual, etc.) hacia los socios que aportan la inversión.</p>
+      <p class="aie-cta-line">Tenemos una AIE especializada en I+D+i, con calculadora de deducción incluida.</p>
+      <div class="aie-actions">
+        <a href="aie.html" class="btn">Conoce InnovatAIE</a>
+        <a href="#contacto" class="btn-ghost">Consúltalo con nosotros</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FIRMA / STATS -->
-<section id="firma">
+<!-- ===================== ACTUALIDAD ===================== -->
+<section class="section metodo" id="actualidad">
   <div class="wrap">
-    <div class="sec-head reveal" style="margin:0 auto 56px;text-align:center">
-      <span class="tag">La firma</span>
-      <h2>Un equipo en <em>Valencia y Madrid</em>, al servicio de tu negocio.</h2>
+    <div class="actualidad-head">
+      <div class="reveal" style="max-width:640px">
+        <p class="kicker">Actualidad y análisis</p>
+        <h2 class="h2">Fiscalidad y empresa, explicadas con criterio.</h2>
+        <p class="lede">Análisis propios del despacho sobre las decisiones fiscales y financieras que afectan a tu negocio.</p>
+      </div>
+      <span class="note-tag reveal">Sección en preparación</span>
     </div>
-    <div class="stats">
-      <div class="stat reveal"><div class="n">360°</div><div class="l">Asesoría integral todo el año</div></div>
-      <div class="stat reveal"><div class="n">3</div><div class="l">Áreas: fiscal, contable y financiera</div></div>
-      <div class="stat reveal"><div class="n">100%</div><div class="l">Compromiso con tu tranquilidad</div></div>
+
+    <div class="articles reveal">
+      <article class="article">
+        <span class="cat">Autónomos y sociedades</span>
+        <h3>¿Autónomo o sociedad limitada? Cómo decidir según tu caso</h3>
+        <p>Qué factores pesan de verdad —ingresos, responsabilidad, fiscalidad y previsión— al elegir entre una u otra forma jurídica.</p>
+        <span class="read">Análisis de la firma</span>
+      </article>
+      <article class="article">
+        <span class="cat">Cierre del ejercicio</span>
+        <h3>Qué conviene revisar antes del cierre fiscal</h3>
+        <p>Una guía práctica de los puntos que merece la pena comprobar con tiempo para llegar al cierre sin sorpresas.</p>
+        <span class="read">Análisis de la firma</span>
+      </article>
+      <article class="article">
+        <span class="cat">Impuesto sobre Sociedades</span>
+        <h3>Operaciones vinculadas: qué son y por qué documentarlas</h3>
+        <p>En qué consisten, a quién afectan y por qué una buena documentación evita problemas con la Administración.</p>
+        <span class="read">Análisis de la firma</span>
+      </article>
+    </div>
+    <p class="actualidad-foot reveal">Próximamente: archivo completo de análisis de Fiscalabs y actualidad oficial (BOE, AEAT y otros organismos), con sus fuentes enlazadas.</p>
+  </div>
+</section>
+
+<!-- ===================== CONTACTO ===================== -->
+<section class="section" id="contacto">
+  <div class="wrap">
+    <div class="contacto-box reveal">
+      <div>
+        <h2>Pon tus cuentas <em>en buenas manos.</em></h2>
+        <p class="lede">Tanto si diriges una empresa, llevas una pyme o estás emprendiendo, estaremos encantados de conocerte. La primera conversación no compromete a nada.</p>
+        <div class="contacto-actions">
+          <a href="mailto:info@fiscalabs.com" class="btn">Escríbenos</a>
+        </div>
+      </div>
+      <dl class="contacto-data">
+        <div class="cd">
+          <dt>Correo</dt>
+          <dd><a href="mailto:info@fiscalabs.com">info@fiscalabs.com</a></dd>
+        </div>
+        <div class="cd">
+          <dt>Oficina</dt>
+          <dd>Calle Cirilo Amorós, 27 · 4C<br>46004 Valencia</dd>
+        </div>
+        <div class="cd">
+          <dt>Equipo</dt>
+          <dd>Valencia y Madrid</dd>
+        </div>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
-<section id="contacto">
-  <div class="wrap">
-    <div class="cta reveal">
-      <h2>Pon tus cuentas <em>en buenas manos.</em></h2>
-      <p>Tanto si tienes una empresa, llevas una pyme o estás emprendiendo, estaremos encantados de conocerte.</p>
-      <a href="mailto:info@fiscalabs.com" class="btn">Escríbenos</a>
-    </div>
-  </div>
-</section>
+</main>
 
-<!-- FOOTER -->
+<!-- ===================== FOOTER ===================== -->
 <footer>
   <div class="wrap">
     <div class="foot-top">
-      <div>
-        <a href="#" class="logo">Fisca<span>labs</span><b>.</b></a>
-        <p style="color:var(--muted);margin-top:10px;max-width:280px;font-size:.95rem">Tu tranquilidad, en buenas cuentas.</p>
+      <div class="foot-brand">
+        <a href="/" class="logo">Fisca<span>labs</span><b>.</b></a>
+        <p>Tu tranquilidad, en buenas cuentas.</p>
       </div>
       <div class="foot-cols">
         <div>
@@ -356,12 +636,21 @@
           <a href="#servicios">Contabilidad</a>
           <a href="#servicios">Auditoría</a>
           <a href="#servicios">Consultoría financiera</a>
+          <a href="aie.html">AIE de I+D+i</a>
+        </div>
+        <div>
+          <h5>Despacho</h5>
+          <a href="#despacho">El despacho</a>
+          <a href="#metodo">Cómo trabajamos</a>
+          <a href="#actualidad">Actualidad</a>
+          <a href="#contacto">Contacto</a>
         </div>
         <div>
           <h5>Contacto</h5>
           <a href="mailto:info@fiscalabs.com">info@fiscalabs.com</a>
-          <span>Valencia · Madrid, España</span>
-          <a href="https://fiscalabs.com">fiscalabs.com</a>
+          <span>Calle Cirilo Amorós, 27 · 4C</span>
+          <span>46004 Valencia</span>
+          <a href="https://www.fiscalabs.com">www.fiscalabs.com</a>
         </div>
       </div>
     </div>
@@ -373,9 +662,57 @@
 </footer>
 
 <script>
-  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
-  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3*0.08)+'s';io.observe(el)});
-  document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+  /* Reveal on scroll (respeta prefers-reduced-motion) */
+  (function(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els = document.querySelectorAll('.reveal');
+    if(reduce || !('IntersectionObserver' in window)){
+      els.forEach(function(el){el.classList.add('in');});
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+      });
+    },{threshold:.14});
+    els.forEach(function(el){io.observe(el);});
+  })();
+
+  /* Menú móvil */
+  (function(){
+    var toggle = document.querySelector('.nav-toggle');
+    var menu = document.getElementById('menu');
+    if(!toggle || !menu) return;
+    toggle.addEventListener('click', function(){
+      var open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    menu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+      });
+    });
+  })();
+
+  /* Animación de marca en la cabecera: una sola vez por sesión,
+     respeta prefers-reduced-motion y, si algo falla, deja el logotipo de texto. */
+  (function(){
+    var logo = document.querySelector('header .logo');
+    var v = logo && logo.querySelector('.logo-video');
+    if(!v) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen;
+    try{ seen = sessionStorage.getItem('flLogoAnim'); }catch(e){ seen = '1'; }
+    if(reduce || seen) return;
+    try{ sessionStorage.setItem('flLogoAnim','1'); }catch(e){}
+    var end = function(){ logo.classList.remove('is-playing'); };
+    var t = setTimeout(end, 7000);
+    v.addEventListener('ended', function(){ clearTimeout(t); end(); });
+    var p = v.play();
+    if(p && p.then){ p.then(function(){ logo.classList.add('is-playing'); }).catch(function(){ clearTimeout(t); end(); }); }
+    else{ logo.classList.add('is-playing'); }
+  })();
 </script>
 </body>
 </html>
