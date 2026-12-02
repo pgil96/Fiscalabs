@@ -200,7 +200,7 @@
   .act-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem);color:var(--navy-deep);line-height:1.12;letter-spacing:-.015em;max-width:18ch;margin-top:22px}
   .note-tag{font-family:var(--sans);font-weight:600;font-size:.82rem;color:var(--muted);border:1px solid var(--line-strong);border-radius:999px;padding:9px 18px}
   .articles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line-strong)}
-  .article{padding:34px 30px 34px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;min-height:250px;transition:padding-left .25s}
+  .article{padding:34px 30px 34px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;min-height:250px;transition:padding-left .25s;text-decoration:none;color:inherit}
   .article:nth-child(3n){border-right:none}
   .article:hover{padding-left:16px}
   .article .cat{font-family:var(--sans);font-weight:700;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
@@ -451,29 +451,29 @@
         <p class="kicker">Actualidad y análisis</p>
         <h2>Fiscalidad y empresa, explicadas con criterio.</h2>
       </div>
-      <span class="note-tag reveal">Sección en preparación</span>
+      <a href="actualidad.html" class="note-tag reveal" style="text-decoration:none">Ver todas las publicaciones →</a>
     </div>
     <div class="articles reveal">
-      <article class="article">
-        <span class="cat">Autónomos y sociedades</span>
-        <h3>¿Autónomo o sociedad limitada? Cómo decidir según tu caso</h3>
-        <p>Qué factores pesan de verdad —ingresos, responsabilidad, fiscalidad y previsión— al elegir entre una u otra forma jurídica.</p>
-        <span class="read">Análisis de la firma</span>
-      </article>
-      <article class="article">
+      <a class="article" href="actualidad-rdl-43-2026-autonomos.html">
+        <span class="cat">Autónomos · Novedades</span>
+        <h3>Real Decreto-ley 43/2026: qué cambia para los autónomos</h3>
+        <p>Pagos fraccionados del 19%, más gastos de difícil justificación, un nuevo IVA de declaración anual y prórroga de módulos.</p>
+        <span class="read" style="color:var(--blue)">Leer análisis →</span>
+      </a>
+      <a class="article" href="actualidad-verifactu-aplazamiento.html">
+        <span class="cat">Facturación · VeriFactu</span>
+        <h3>VeriFactu se aplaza: prepararse, no relajarse</h3>
+        <p>La nueva norma retrasa la adaptación de los sistemas de facturación. Qué implica y por qué no conviene esperar.</p>
+        <span class="read" style="color:var(--blue)">Leer análisis →</span>
+      </a>
+      <a class="article" href="actualidad-cierre-fiscal-2026.html">
         <span class="cat">Cierre del ejercicio</span>
-        <h3>Qué conviene revisar antes del cierre fiscal</h3>
-        <p>Una guía práctica de los puntos que merece la pena comprobar con tiempo para llegar al cierre sin sorpresas.</p>
-        <span class="read">Análisis de la firma</span>
-      </article>
-      <article class="article">
-        <span class="cat">Impuesto sobre Sociedades</span>
-        <h3>Operaciones vinculadas: qué son y por qué documentarlas</h3>
-        <p>En qué consisten, a quién afectan y por qué una buena documentación evita problemas con la Administración.</p>
-        <span class="read">Análisis de la firma</span>
-      </article>
+        <h3>Cierre fiscal 2026: decisiones antes del 31 de diciembre</h3>
+        <p>Plazo extraordinario para módulos e IVA simplificado y una revisión serena del cierre del ejercicio.</p>
+        <span class="read" style="color:var(--blue)">Leer análisis →</span>
+      </a>
     </div>
-    <p class="act-foot reveal">Próximamente: archivo completo de análisis de Fiscalabs y actualidad oficial (BOE, AEAT y otros organismos), con sus fuentes enlazadas.</p>
+    <p class="act-foot reveal">Seguiremos ampliando esta sección con análisis propios y actualidad oficial (BOE, AEAT y otros organismos), con sus fuentes enlazadas. <a href="actualidad.html" class="inline-link">Ver todas las publicaciones</a>.</p>
   </div>
 </section>
 
