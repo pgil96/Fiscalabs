@@ -85,6 +85,7 @@
   .nav-center a{text-decoration:none;color:rgba(255,255,255,.85);font-weight:600;font-size:.92rem;position:relative;padding:6px 0;transition:color .25s}
   .nav-center a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:currentColor;transition:width .28s}
   .nav-center a:hover{color:#fff}.nav-center a:hover::after{width:100%}
+  .nav-contacto{display:none}
   .header-right{display:flex;align-items:center;gap:18px}
   .btn-pill{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;padding:12px 28px;border-radius:999px;transition:all .25s}
   .btn-pill:hover{background:#fff;color:var(--navy-deep);border-color:#fff}
@@ -259,6 +260,7 @@
     .nav-center a{display:block;width:100%;padding:13px 0;font-size:1.05rem;color:#fff}
     header.solid .nav-center a{color:var(--navy)}
     .header-cta{display:none}
+    .nav-contacto{display:block}
     .photo-break{background-attachment:scroll}
   }
   @media(max-width:620px){
@@ -290,6 +292,7 @@
         <li><a href="#metodo">Método</a></li>
         <li><a href="#actualidad">Actualidad</a></li>
         <li><a href="aie.html">AIE</a></li>
+        <li class="nav-contacto"><a href="#contacto">Contacto</a></li>
       </ul>
     </nav>
     <div class="header-right">
