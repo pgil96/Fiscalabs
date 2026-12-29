@@ -54,9 +54,9 @@
 <style>
   :root{
     --navy-deep:#16283f;--navy:#254a7e;--blue:#2f70cc;--blue-soft:#5b95e0;
-    --bg:#f1f5fa;--bg-light:#f7fafd;--white:#ffffff;--ink:#1e2a3a;--muted:#5c6b7e;
+    --bg:#f1f5fa;--bg-light:#f7fafd;--white:#ff0000;--ink:#1e2a3a;--muted:#5c6b7e;
     --line:rgba(37,74,126,.12);--line-strong:rgba(37,74,126,.2);
-    --d-text:#eaf0f8;--d-muted:#9fb3cc;--d-line:rgba(255,255,255,.14);
+    --d-text:#eaf0f8;--d-muted:#9fb3cc;--d-line:rgba(255,0,0,.14);
     --serif:'Newsreader',Georgia,'Times New Roman',serif;
     --sans:'Manrope',system-ui,-apple-system,sans-serif;
     --gutter:clamp(22px,5vw,72px);--maxw:1320px;
@@ -69,28 +69,28 @@
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);position:relative}
   .kicker{font-family:var(--sans);font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);display:inline-flex;align-items:center;gap:14px}
   .kicker::before{content:"";width:34px;height:1.5px;background:currentColor;opacity:.5}
-  .skip{position:absolute;left:-9999px;top:0;background:var(--navy-deep);color:#fff;padding:12px 18px;z-index:200}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--navy-deep);color:#ff0000;padding:12px 18px;z-index:200}
   .skip:focus{left:0}
 
   /* ---------- HEADER ---------- */
   header{position:fixed;top:0;left:0;right:0;z-index:80;transition:background .4s ease,box-shadow .4s ease}
   .nav{display:flex;align-items:center;justify-content:space-between;height:88px}
   .logo{font-family:var(--sans);font-weight:800;font-size:1.55rem;letter-spacing:-.025em;text-decoration:none;position:relative;display:inline-flex;align-items:center}
-  .logo .logo-text{color:#fff;transition:color .4s ease,opacity .35s ease}
+  .logo .logo-text{color:#ff0000;transition:color .4s ease,opacity .35s ease}
   .logo .logo-text span,.logo .logo-text b{color:var(--blue-soft)}
   .logo-video{position:absolute;left:0;top:50%;transform:translateY(-50%);height:.82em;width:auto;opacity:0;pointer-events:none;transition:opacity .4s}
   .logo.is-playing .logo-text{opacity:0}.logo.is-playing .logo-video{opacity:1}
   .nav-center{display:flex;gap:36px;list-style:none;align-items:center}
-  .nav-center a{text-decoration:none;color:rgba(255,255,255,.85);font-weight:600;font-size:.92rem;position:relative;padding:6px 0;transition:color .25s}
+  .nav-center a{text-decoration:none;color:rgba(255,0,0,.85);font-weight:600;font-size:.92rem;position:relative;padding:6px 0;transition:color .25s}
   .nav-center a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:currentColor;transition:width .28s}
-  .nav-center a:hover,.nav-center a[aria-current="page"]{color:#fff}
+  .nav-center a:hover,.nav-center a[aria-current="page"]{color:#ff0000}
   .nav-center a:hover::after,.nav-center a[aria-current="page"]::after{width:100%}
   .nav-contacto{display:none}
   .header-right{display:flex;align-items:center;gap:18px}
-  .btn-pill{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;padding:12px 28px;border-radius:999px;transition:all .25s}
-  .btn-pill:hover{background:#fff;color:var(--navy-deep);border-color:#fff}
-  .nav-toggle{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;line-height:1;padding:6px}
-  header.solid{background:rgba(255,255,255,.92);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+  .btn-pill{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,0,0,.5);color:#ff0000;text-decoration:none;font-weight:700;font-size:.9rem;padding:12px 28px;border-radius:999px;transition:all .25s}
+  .btn-pill:hover{background:#ff0000;color:var(--navy-deep);border-color:#ff0000}
+  .nav-toggle{display:none;background:none;border:none;color:#ff0000;font-size:1.5rem;cursor:pointer;line-height:1;padding:6px}
+  header.solid{background:rgba(255,0,0,.92);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
   header.solid .logo .logo-text{color:var(--navy-deep)}
   header.solid .logo .logo-text span,header.solid .logo .logo-text b{color:var(--blue)}
   header.solid .nav-center a{color:var(--navy)}
@@ -100,18 +100,18 @@
   header.solid .nav-toggle{color:var(--navy)}
 
   /* ---------- BOTONES ---------- */
-  .btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;padding:15px 32px;border-radius:999px;transition:background .25s,transform .25s,box-shadow .25s;border:none;cursor:pointer}
+  .btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;background:var(--blue);color:#ff0000;text-decoration:none;font-weight:700;font-size:.95rem;padding:15px 32px;border-radius:999px;transition:background .25s,transform .25s,box-shadow .25s;border:none;cursor:pointer}
   .btn:hover{background:var(--navy);transform:translateY(-2px);box-shadow:0 14px 30px rgba(22,40,63,.22)}
   .btn-ghost{display:inline-flex;align-items:center;gap:10px;justify-content:center;background:transparent;color:var(--navy);border:1.5px solid var(--line-strong);padding:14px 30px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.95rem;transition:all .25s}
   .btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
 
   /* ---------- PAGE HERO ---------- */
-  .page-hero{position:relative;background:var(--navy-deep);color:#fff;overflow:hidden;padding:148px 0 clamp(44px,6vw,70px)}
-  .page-hero .stripes{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 8px);pointer-events:none;z-index:0}
+  .page-hero{position:relative;background:var(--navy-deep);color:#ff0000;overflow:hidden;padding:148px 0 clamp(44px,6vw,70px)}
+  .page-hero .stripes{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,0,0,.035) 0 1px,transparent 1px 8px);pointer-events:none;z-index:0}
   .page-hero .wrap{position:relative;z-index:1;max-width:860px}
   .crumbs{font-size:.86rem;color:var(--d-muted)}
   .crumbs a{color:var(--d-muted);text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
-  .crumbs a:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+  .crumbs a:hover{color:#ff0000;border-color:rgba(255,0,0,.4)}
   .crumbs .sep{margin:0 10px;opacity:.5}
   .page-hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.12;letter-spacing:-.018em;margin-top:22px;max-width:22ch}
   .art-meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:24px;color:var(--d-muted);font-size:.9rem}
@@ -160,12 +160,12 @@
   /* ---------- FOOTER ---------- */
   footer{background:var(--navy-deep);color:var(--d-muted);padding:70px 0 44px}
   .foot-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:44px;padding-bottom:40px;border-bottom:1px solid var(--d-line)}
-  .foot-brand .logo .logo-text{color:#fff}.foot-brand .logo .logo-text span,.foot-brand .logo .logo-text b{color:var(--blue-soft)}
+  .foot-brand .logo .logo-text{color:#ff0000}.foot-brand .logo .logo-text span,.foot-brand .logo .logo-text b{color:var(--blue-soft)}
   .foot-brand p{color:var(--d-muted);margin-top:14px;max-width:280px;font-family:var(--serif);font-style:italic;font-size:1.02rem}
   .foot-cols{display:flex;gap:clamp(40px,6vw,80px);flex-wrap:wrap}
   .foot-cols h5{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-soft);margin-bottom:18px;font-weight:700}
   .foot-cols a,.foot-cols span{display:block;color:var(--d-muted);text-decoration:none;font-size:.95rem;margin-bottom:11px;transition:color .2s}
-  .foot-cols a:hover{color:#fff}
+  .foot-cols a:hover{color:#ff0000}
   .foot-bottom{padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:rgba(159,179,204,.7);font-size:.85rem}
 
   /* ---------- REVEAL ---------- */
@@ -179,7 +179,7 @@
     header.solid .nav-center{background:var(--white)}
     .nav-center.open{display:flex}
     .nav-center li{width:100%}
-    .nav-center a{display:block;width:100%;padding:13px 0;font-size:1.05rem;color:#fff}
+    .nav-center a{display:block;width:100%;padding:13px 0;font-size:1.05rem;color:#ff0000}
     header.solid .nav-center a{color:var(--navy)}
     .header-cta{display:none}
     .nav-contacto{display:block}
